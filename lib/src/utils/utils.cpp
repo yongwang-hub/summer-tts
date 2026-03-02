@@ -5,7 +5,7 @@
 #include "stdlib.h"
 #include "stdio.h"
 
-int ttsLoadModel(char * ttsModelName, float **ttsModel)
+int ttsLoadModel(const char * ttsModelName, float **ttsModel)
 {
     TTS_STAT_t st;
     if(-1 == tts_stat(ttsModelName, &st))

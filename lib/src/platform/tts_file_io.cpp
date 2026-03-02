@@ -7,7 +7,7 @@
 #include <cstring>
 
 
-int32_t tts_stat(char * filePath, TTS_STAT_t * ttsSt)
+int32_t tts_stat(const char * filePath, TTS_STAT_t * ttsSt)
 {
     int32_t ret = -1;
     struct stat st;
@@ -20,7 +20,7 @@ int32_t tts_stat(char * filePath, TTS_STAT_t * ttsSt)
     return ret;
 }
 
-TTS_FILE_t * tts_fopen(char * filePath)
+TTS_FILE_t * tts_fopen(const char * filePath)
 {
     TTS_FILE_t * ret = new TTS_FILE_t();
     memset(ret,0,sizeof(TTS_FILE_t));

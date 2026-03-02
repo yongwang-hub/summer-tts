@@ -97,6 +97,7 @@ set(TTS_LIB_SRC
         ${PROJECT_SOURCE_DIR}/src/models/Generator_Istft.cpp
         ${PROJECT_SOURCE_DIR}/src/models/Generator_MBB.cpp
         ${PROJECT_SOURCE_DIR}/src/models/SynthesizerTrn.cpp
+        ${PROJECT_SOURCE_DIR}/src/summer_tts_capi.cpp
 )
 
 # --------------------------

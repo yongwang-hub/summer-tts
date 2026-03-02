@@ -13,8 +13,8 @@ typedef struct
     void *fp_;
 }TTS_FILE_t;
 
-int32_t tts_stat(char * filePath, TTS_STAT_t * ttsSt);
-TTS_FILE_t * tts_fopen(char * filePath);
+int32_t tts_stat(const char * filePath, TTS_STAT_t * ttsSt);
+TTS_FILE_t * tts_fopen(const char * filePath);
 void tts_fclose(TTS_FILE_t * ttsFP);
 int32_t tts_fread(void * buf,int32_t size, TTS_FILE_t * ttsFP);
 
