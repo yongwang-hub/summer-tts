@@ -117,7 +117,7 @@ if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|ARM64|arm64")
     target_compile_options(${PROJECT_NAME} PRIVATE 
         -O3 
         -march=armv8.2-a+fp16+rcpc+dotprod
-        -mtune=generic-armv8-a # 通用 ARMv8 优化
+        -mtune=cortex-a76 # RK3588 使用 Cortex-A76
         -ftree-vectorize
         -funroll-loops # 循环展开
     )
