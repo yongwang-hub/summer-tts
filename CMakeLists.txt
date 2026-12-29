@@ -6,28 +6,26 @@ project(summertts LANGUAGES C CXX VERSION 1.0.0)
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 按平台设置输出目录
+# 按平台设置输出目录：bin/<os>-<arch>
 if (WIN32)
     # Windows: DLL EXE 导入库
-    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_win64)  # .exe, .dll
-    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_win64)  # .dll
-    set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_win64)  # .lib
-    message(STATUS "Platform: Windows 64")
+    set(TTS_OUTPUT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/bin/windows-amd64)
+    message(STATUS "Platform: Windows x64")
+elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|ARM64|arm64")
+    # Linux ARM64
+    set(TTS_OUTPUT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/bin/linux-arm64)
+    message(STATUS "Platform: Linux ARM64")
 else()
-    # Linux: 可执行文件 库文件
-    if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|ARM64|arm64")
-        set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_arm64)
-        set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_arm64)
-        set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_arm64)
-        message(STATUS "Platform: Linux ARM64")
-    else()
-        set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_x64)
-        set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_x64)
-        set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin_x64)
-        message(STATUS "Platform: Linux x64")
-    endif()
-
+    # Linux x64
+    set(TTS_OUTPUT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/bin/linux-amd64)
+    message(STATUS "Platform: Linux x64")
 endif()
+
+# RUNTIME: .exe / .dll   LIBRARY: .so / .dylib   ARCHIVE: .lib / .a
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${TTS_OUTPUT_DIR})
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${TTS_OUTPUT_DIR})
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${TTS_OUTPUT_DIR})
+message(STATUS "Output directory: ${TTS_OUTPUT_DIR}")
 
 # 查找 OpenMP
 find_package(OpenMP REQUIRED)
