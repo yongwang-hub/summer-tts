@@ -57,21 +57,18 @@ if(NOT _models_found)
     message(FATAL_ERROR
         "\n未找到任何模型文件，期望位置：${SUMMERTTS_MODEL_DIR}\n"
         "缺少：${_missing_str}\n"
-        "\n模型不随仓库分发（约 375 MB），需从 GitHub Release 下载：\n"
+        "\n模型约 375 MB，不随仓库分发，请到 Release 页面手动下载：\n"
         "  https://github.com/yongwang-hub/summer-tts/releases/tag/v1.0.0\n"
-        "\n推荐用仓库自带脚本一键下载（自动校验 SHA256，可重复执行）：\n"
-        "  Windows:     pwsh -File scripts/get_models.ps1\n"
-        "              网络受限时：pwsh -File scripts/get_models.ps1 -Proxy http://127.0.0.1:7890\n"
-        "  Linux/macOS: ./scripts/get_models.sh\n"
-        "\n下载完成后重新运行 cmake；若模型放在别处，可用 -DSUMMERTTS_MODEL_DIR=<目录> 指定。\n")
+        "把上面 5 个 .bin 文件放进 ${SUMMERTTS_MODEL_DIR} 后重新运行 cmake。\n"
+        "\n若模型放在别处，可用 -DSUMMERTTS_MODEL_DIR=<目录> 指定。\n")
 endif()
 
 if(_models_missing)
     string(REPLACE ";" ", " _missing_str "${_models_missing}")
     message(WARNING
         "模型目录中缺少 ${_missing_str}，其余 ${_models_found} 可用。\n"
-        "缺失的文件可执行 scripts/get_models.ps1（或 .sh）补全，"
-        "或将 -DSUMMERTTS_MODEL_DIR 指向包含完整模型的目录。")
+        "缺失的文件请到 https://github.com/yongwang-hub/summer-tts/releases/tag/v1.0.0 下载，"
+        "或用 -DSUMMERTTS_MODEL_DIR 指向包含完整模型的目录。")
 endif()
 
 # 查找 OpenMP

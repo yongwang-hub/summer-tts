@@ -18,27 +18,17 @@ SummerTTS是一个完全本地运行的语音合成引擎，基于vits算法实�
 
 ## 📥 获取模型
 
-模型文件共约 375 MB，**不随仓库分发**，以附件形式放在 [Releases](https://github.com/yongwang-hub/summer-tts/releases) 里。首次使用前先下载到 `models/` 目录：
+模型文件共约 375 MB，**不随仓库分发**，以附件形式放在 [Releases](https://github.com/yongwang-hub/summer-tts/releases/tag/v1.0.0) 里。首次使用前，打开该页面把下面 5 个 `.bin` 下载到 `models/` 目录（也可以直接点下面的下载地址）：
 
-```powershell
-# Windows
-pwsh -File scripts/get_models.ps1
-# 网络受限时可指定代理
-pwsh -File scripts/get_models.ps1 -Proxy http://127.0.0.1:7890
-```
+| 文件 | 大小 | 下载地址 |
+|---|---|---|
+| multi_speakers.bin | 83.9 MB | [下载](https://github.com/yongwang-hub/summer-tts/releases/download/v1.0.0/multi_speakers.bin) |
+| single_speaker_mid.bin | 86.3 MB | [下载](https://github.com/yongwang-hub/summer-tts/releases/download/v1.0.0/single_speaker_mid.bin) |
+| single_speaker_fast.bin | 76.3 MB | [下载](https://github.com/yongwang-hub/summer-tts/releases/download/v1.0.0/single_speaker_fast.bin) |
+| single_speaker_english.bin | 69.5 MB | [下载](https://github.com/yongwang-hub/summer-tts/releases/download/v1.0.0/single_speaker_english.bin) |
+| single_speaker_english_fast.bin | 59.5 MB | [下载](https://github.com/yongwang-hub/summer-tts/releases/download/v1.0.0/single_speaker_english_fast.bin) |
 
-```bash
-# Linux / macOS
-./scripts/get_models.sh
-```
-
-脚本会跳过已存在且 SHA256 校验通过的文件，可重复执行。也可以直接访问 Releases 页面手动下载，地址形如：
-
-```
-https://github.com/yongwang-hub/summer-tts/releases/download/v1.0.0/single_speaker_fast.bin
-```
-
-需要的文件：
+放好后目录结构如下：
 
 ```
 models/
@@ -49,7 +39,7 @@ models/
 └── single_speaker_english_fast.bin
 ```
 
-`cmake` 配置时会检查这个目录：**一个模型都没有会直接报错终止**，并打印上面的下载方式；只缺部分文件则给出警告、不阻断。编译产物本身不依赖模型，但跑测试程序需要。
+`cmake` 配置时会检查这个目录：**一个模型都没有会直接报错终止**，并打印下载地址；只缺部分文件则给出警告、不阻断。编译产物本身不依赖模型，但跑测试程序需要。
 
 如果模型放在别的位置，可以指定目录：
 
