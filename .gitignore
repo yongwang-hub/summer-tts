@@ -3,3 +3,4 @@
 /build
 /lib/third_party
 /models/*.bin
+/cmake-build-*/
